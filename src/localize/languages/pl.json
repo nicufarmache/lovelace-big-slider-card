@@ -24,6 +24,8 @@
       "position": "Pozycja",
       "tilt_position": "Pozycja nachylenia",
       "temperature": "Temperatura",
+      "target_temp_low": "Docelowa temperatura minimalna",
+      "target_temp_high": "Docelowa temperatura maksymalna",
       "humidity": "Wilgotność",
       "volume": "Głośność"
     },

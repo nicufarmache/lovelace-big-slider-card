@@ -24,6 +24,8 @@
       "position": "Posición",
       "tilt_position": "Posición de inclinación",
       "temperature": "Temperatura",
+      "target_temp_low": "Temperatura objetivo mínima",
+      "target_temp_high": "Temperatura objetivo máxima",
       "humidity": "Humedad",
       "volume": "Volumen"
     },

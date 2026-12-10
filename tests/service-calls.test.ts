@@ -48,6 +48,13 @@ describe('Home Assistant values and service calls', () => {
     setCurrentValue(card, 0);
     card._setValue();
     expect(callService).toHaveBeenLastCalledWith('light', 'turn_off', {
+      entity_id: 'light.test', transition: 0.5,
+    });
+
+    const noTransition = createCard(entity);
+    setCurrentValue(noTransition.card, 0);
+    noTransition.card._setValue();
+    expect(noTransition.callService).toHaveBeenLastCalledWith('light', 'turn_off', {
       entity_id: 'light.test',
     });
   });

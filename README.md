@@ -106,9 +106,9 @@ hold_action:
 | transition        | number  | **Optional** | Transition time (seconds)                      | not used if unset   |
 | height            | number/string | **Optional** | Card height in px or CSS length                | `100%`, min `56px` / min `180px` when vertical |
 | width             | number/string | **Optional** | Card width in px or CSS length                 | `100%`, min `0` / min `60px` when vertical |
-| color             | string  | **Optional** | Slider color (CSS format)                      | form theme          |
-| background_color  | string  | **Optional** | Background color (CSS format)                  | form theme          |
-| text_color        | string  | **Optional** | Text color (CSS format)                        | form theme          |
+| color             | string  | **Optional** | Slider color (CSS format)                      | from theme          |
+| background_color  | string  | **Optional** | Background color (CSS format)                  | from theme          |
+| text_color        | string  | **Optional** | Text color (CSS format)                        | from theme          |
 | icon_color        | string  | **Optional** | Icon color (CSS format)                        | entity color        |
 | icon_off_color    | string  | **Optional** | Icon color when entity is off (CSS format)     | entity off color    |
 | constant_icon_color | boolean | **Optional** | Keep icon color from dimming with brightness | false               |
@@ -118,10 +118,10 @@ hold_action:
 | icon_box_size     | number/string | **Optional** | Icon box size in px or CSS length              | `36`                |
 | slider_opacity    | number  | **Optional** | Slider fill opacity from `0` to `1`            | `0.3`               |
 | text_size         | number/string | **Optional** | Text size in px or CSS length                  | theme default       |
-| border_color      | string  | **Optional** | Border color (CSS format)                      | form theme          |
-| border_radius     | number/string | **Optional** | Border radius in px or CSS length              | form theme          |
-| border_style      | string  | **Optional** | Border style (CSS format)                      | form theme          |
-| border_width      | number/string | **Optional** | Border width in px or CSS length               | form theme          |
+| border_color      | string  | **Optional** | Border color (CSS format)                      | from theme          |
+| border_radius     | number/string | **Optional** | Border radius in px or CSS length              | from theme          |
+| border_style      | string  | **Optional** | Border style (CSS format)                      | from theme          |
+| border_width      | number/string | **Optional** | Border width in px or CSS length               | from theme          |
 | colorize          | boolean | **Optional** | Colorize slider using entity color             | false               |
 | icon              | string  | **Optional** | Sets custom icon                               | entity icon         |
 | show_percentage   | boolean | **Optional** | Show percentage under entity name              | false               |
@@ -155,8 +155,8 @@ Supported entities and default attributes:
 | `valve` | `position` | `valve.set_valve_position` |
 | `media_player` | `volume` | `media_player.volume_set` |
 
-Supported attributes: `brightness`, `red`, `green`, `blue`, `hue`, `saturation`, `color_temp_kelvin`, `value`, `percentage`, `position`, `tilt_position`, `temperature`, `humidity`, `volume`.
-Color temperature defaults to `2200`-`6500` Kelvin; set `min` or `max` to override that range.
+Supported attributes: `brightness`, `red`, `green`, `blue`, `hue`, `saturation`, `color_temp_kelvin`, `value`, `percentage`, `position`, `tilt_position`, `temperature`, `target_temp_low`, `target_temp_high`, `humidity`, `volume`.
+Color temperature defaults to the entity's `min_color_temp_kelvin`-`max_color_temp_kelvin` range (falling back to `2200`-`6500` Kelvin), and `hue` defaults to `0`-`360`; set `min` or `max` to override either range.
 
 Use `attribute: tilt_position` for covers that support tilt, or `attribute: humidity` for climate entities that expose a humidity setpoint.
 

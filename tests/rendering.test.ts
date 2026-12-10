@@ -157,5 +157,33 @@ describe('rendering and visual options', () => {
     const unroundedContainer = unroundedCard.shadowRoot?.querySelector('#container');
     expect(unroundedContainer?.getAttribute('aria-valuenow')).toBe('50');
     expect(unroundedContainer?.getAttribute('aria-valuetext')).toBe('50%');
+
+    // Entity-derived range bounds are reflected in ARIA attributes on first render
+    const climate = createEntity('climate.living', 'heat', {
+      friendly_name: 'Living Room',
+      temperature: 21.5,
+      min_temp: 7,
+      max_temp: 35,
+      unit_of_measurement: '°C',
+    });
+    const { card: climateCard } = createCard(climate);
+    await mount(climateCard);
+    const climateContainer = climateCard.shadowRoot?.querySelector('#container');
+    expect(climateContainer?.getAttribute('aria-valuemin')).toBe('7');
+    expect(climateContainer?.getAttribute('aria-valuemax')).toBe('35');
+    expect(climateContainer?.getAttribute('aria-valuenow')).toBe('21.5');
+    expect(climateContainer?.getAttribute('aria-valuetext')).toBe('21.5°C');
+
+    // Unavailable entity sets ARIA bounds to 0 on first render
+    const unavailable = createEntity('light.offline', 'unavailable', {});
+    const { card: unavailableCard } = createCard(unavailable);
+    await mount(unavailableCard);
+    const unavailableContainer = unavailableCard.shadowRoot?.querySelector('#container');
+    expect(unavailableContainer?.getAttribute('aria-valuemin')).toBe('0');
+    expect(unavailableContainer?.getAttribute('aria-valuemax')).toBe('0');
+
+    // Keyboard focus-visible style is preserved
+    expect((climateCard.constructor as typeof import('../src/big-slider-card').BigSliderCard).styles.cssText)
+      .toContain('#container:focus-visible');
   });
 });

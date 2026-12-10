@@ -24,6 +24,8 @@
       "position": "Position",
       "tilt_position": "Kippposition",
       "temperature": "Temperatur",
+      "target_temp_low": "Zieltemperatur niedrig",
+      "target_temp_high": "Zieltemperatur hoch",
       "humidity": "Luftfeuchtigkeit",
       "volume": "Lautstärke"
     },

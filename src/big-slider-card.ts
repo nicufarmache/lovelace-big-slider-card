@@ -133,6 +133,8 @@ export class BigSliderCard extends LitElement {
                     { value: 'position', label: localize('editor.attributes.position') },
                     { value: 'tilt_position', label: localize('editor.attributes.tilt_position') },
                     { value: 'temperature', label: localize('editor.attributes.temperature') },
+                    { value: 'target_temp_low', label: localize('editor.attributes.target_temp_low') },
+                    { value: 'target_temp_high', label: localize('editor.attributes.target_temp_high') },
                     { value: 'humidity', label: localize('editor.attributes.humidity') },
                     { value: 'volume', label: localize('editor.attributes.volume') },
                   ],
@@ -405,6 +407,8 @@ export class BigSliderCard extends LitElement {
     switch (attribute) {
       case 'color_temp_kelvin':
         return { min: 2200, max: 6500 };
+      case 'hue':
+        return { min: 0, max: 360 };
       default:
         return {};
     }
@@ -496,6 +500,11 @@ export class BigSliderCard extends LitElement {
     this.pressTimeout = 0;
     this.updateTimeout = 0;
     this._clearImmediateUpdate();
+    this._unpress();
+    this.isHold = false;
+    this.isTap = false;
+    this.hasValidSlide = false;
+    this._shouldUpdate = true;
     this.slideGesture?.removeListeners();
     this.slideGesture = undefined;
     super.disconnectedCallback();
@@ -931,7 +940,7 @@ export class BigSliderCard extends LitElement {
     }
   }
 
-  _getValue(): void {
+  _deriveState(): void {
     if (!this._shouldUpdate) return;
 
     const stateObj = this._effectiveState;
@@ -941,16 +950,25 @@ export class BigSliderCard extends LitElement {
     if (this._isUnavailable(status)) {
       this._effectiveMin = 0;
       this._effectiveMax = 0;
-      this.style.setProperty('--bsc-opacity', '0.5');
     } else {
       const range = this._getEntityRange(stateObj);
       this._effectiveMin = this.customMin ?? range.min;
       this._effectiveMax = this.customMax ?? range.max;
-      this.style.removeProperty('--bsc-opacity');
     }
 
     this.currentValue = this._getEntityValue(stateObj, attr);
     this._checklimits();
+  }
+
+  _getValue(): void {
+    if (!this._shouldUpdate) return;
+
+    this._deriveState();
+    if (this._isUnavailable(this._effectiveStatus)) {
+      this.style.setProperty('--bsc-opacity', '0.5');
+    } else {
+      this.style.removeProperty('--bsc-opacity');
+    }
     this._updateSlider();
   }
 
@@ -1003,11 +1021,12 @@ export class BigSliderCard extends LitElement {
       entity_id: this._state.entity_id,
     };
 
+    if (typeof this._config.transition === 'number') {
+      params.transition = this._config.transition;
+    }
+
     if (on) {
       params[attr] = serviceValue;
-      if (typeof this._config.transition === 'number') {
-        params.transition = this._config.transition;
-      }
       this._hass!.callService('light', 'turn_on', params);
     } else {
       this._hass!.callService('light', 'turn_off', params);
@@ -1170,7 +1189,14 @@ export class BigSliderCard extends LitElement {
     const attr = this._config.attribute;
 
     if (attr === 'color_temp_kelvin') {
-      return { min: 2200, max: 6500 };
+      return {
+        min: this._toNumber(stateObj.attributes?.min_color_temp_kelvin, 2200),
+        max: this._toNumber(stateObj.attributes?.max_color_temp_kelvin, 6500),
+      };
+    }
+
+    if (attr === 'hue') {
+      return { min: 0, max: 360 };
     }
 
     switch (domain) {
@@ -1252,8 +1278,19 @@ export class BigSliderCard extends LitElement {
     }, settle ? this._config.settle_time : 0);
   }
 
+  protected willUpdate(): void {
+    this._deriveState();
+  }
+
   protected updated(): void {
-    this._getValue();
+    if (this._shouldUpdate) {
+      if (this._isUnavailable(this._effectiveStatus)) {
+        this.style.setProperty('--bsc-opacity', '0.5');
+      } else {
+        this.style.removeProperty('--bsc-opacity');
+      }
+      this._updateSlider();
+    }
     this._updateColors();
     this._updateHostAttributes();
   }
@@ -1473,6 +1510,11 @@ export class BigSliderCard extends LitElement {
 
       #container:focus {
         outline: 0;
+      }
+
+      #container:focus-visible {
+        outline: 2px solid var(--bsc-active-color, var(--primary-color));
+        outline-offset: -2px;
       }
 
       #slider {

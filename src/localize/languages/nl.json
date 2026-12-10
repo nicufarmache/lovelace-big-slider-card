@@ -24,6 +24,8 @@
       "position": "Positie",
       "tilt_position": "Kantelpositie",
       "temperature": "Temperatuur",
+      "target_temp_low": "Doeltemperatuur laag",
+      "target_temp_high": "Doeltemperatuur hoog",
       "humidity": "Luchtvochtigheid",
       "volume": "Volume"
     },

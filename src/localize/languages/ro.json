@@ -24,6 +24,8 @@
       "position": "Poziție",
       "tilt_position": "Poziție înclinare",
       "temperature": "Temperatură",
+      "target_temp_low": "Temperatură țintă minimă",
+      "target_temp_high": "Temperatură țintă maximă",
       "humidity": "Umiditate",
       "volume": "Volum"
     },

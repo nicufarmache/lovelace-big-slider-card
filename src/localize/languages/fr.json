@@ -24,6 +24,8 @@
       "position": "Position",
       "tilt_position": "Position d'inclinaison",
       "temperature": "Température",
+      "target_temp_low": "Température cible basse",
+      "target_temp_high": "Température cible haute",
       "humidity": "Humidité",
       "volume": "Volume"
     },

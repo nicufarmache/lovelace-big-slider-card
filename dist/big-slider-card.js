@@ -1,11 +1,11 @@
-//#region \0rolldown/runtime.js
+// \0rolldown/runtime.js
 var e = Object.defineProperty, t = (t, n) => {
-	let r = {};
+	let r = Object.setPrototypeOf({}, null);
 	for (var i in t) e(r, i, {
 		get: t[i],
 		enumerable: !0
 	});
-	return n || e(r, Symbol.toStringTag, { value: "Module" }), r;
+	return n & 1 || e(r, Symbol.toStringTag, { value: "Module" }), n & 2 ? r : Object.preventExtensions(r);
 }, n = class {
 	#e;
 	#t;
@@ -57,7 +57,7 @@ var e = Object.defineProperty, t = (t, n) => {
 			totalY: this.#a
 		}), this.#e.releasePointerCapture(e.pointerId), this.#f());
 	}
-}, r = "1.2.11-beta", i = "brightness", a = 3e3, o = [
+}, r = "1.2.12-beta", i = "brightness", a = 3e3, o = [
 	"light",
 	"number",
 	"input_number",
@@ -112,6 +112,8 @@ var e = Object.defineProperty, t = (t, n) => {
 		position: "Position",
 		tilt_position: "Tilt position",
 		temperature: "Temperature",
+		target_temp_low: "Target temperature low",
+		target_temp_high: "Target temperature high",
 		humidity: "Humidity",
 		volume: "Volume"
 	},
@@ -185,6 +187,8 @@ var e = Object.defineProperty, t = (t, n) => {
 		position: "Position",
 		tilt_position: "Kippposition",
 		temperature: "Temperatur",
+		target_temp_low: "Zieltemperatur niedrig",
+		target_temp_high: "Zieltemperatur hoch",
 		humidity: "Luftfeuchtigkeit",
 		volume: "Lautstärke"
 	},
@@ -258,6 +262,8 @@ var e = Object.defineProperty, t = (t, n) => {
 		position: "Posición",
 		tilt_position: "Posición de inclinación",
 		temperature: "Temperatura",
+		target_temp_low: "Temperatura objetivo mínima",
+		target_temp_high: "Temperatura objetivo máxima",
 		humidity: "Humedad",
 		volume: "Volumen"
 	},
@@ -331,6 +337,8 @@ var e = Object.defineProperty, t = (t, n) => {
 		position: "Position",
 		tilt_position: "Position d'inclinaison",
 		temperature: "Température",
+		target_temp_low: "Température cible basse",
+		target_temp_high: "Température cible haute",
 		humidity: "Humidité",
 		volume: "Volume"
 	},
@@ -404,6 +412,8 @@ var e = Object.defineProperty, t = (t, n) => {
 		position: "Posizione",
 		tilt_position: "Posizione inclinazione",
 		temperature: "Temperatura",
+		target_temp_low: "Temperatura target minima",
+		target_temp_high: "Temperatura target massima",
 		humidity: "Umidità",
 		volume: "Volume"
 	},
@@ -477,6 +487,8 @@ var e = Object.defineProperty, t = (t, n) => {
 		position: "Positie",
 		tilt_position: "Kantelpositie",
 		temperature: "Temperatuur",
+		target_temp_low: "Doeltemperatuur laag",
+		target_temp_high: "Doeltemperatuur hoog",
 		humidity: "Luchtvochtigheid",
 		volume: "Volume"
 	},
@@ -550,6 +562,8 @@ var e = Object.defineProperty, t = (t, n) => {
 		position: "Pozycja",
 		tilt_position: "Pozycja nachylenia",
 		temperature: "Temperatura",
+		target_temp_low: "Docelowa temperatura minimalna",
+		target_temp_high: "Docelowa temperatura maksymalna",
 		humidity: "Wilgotność",
 		volume: "Głośność"
 	},
@@ -623,6 +637,8 @@ var e = Object.defineProperty, t = (t, n) => {
 		position: "Posição",
 		tilt_position: "Posição de inclinação",
 		temperature: "Temperatura",
+		target_temp_low: "Temperatura alvo mínima",
+		target_temp_high: "Temperatura alvo máxima",
 		humidity: "Umidade",
 		volume: "Volume"
 	},
@@ -696,6 +712,8 @@ var e = Object.defineProperty, t = (t, n) => {
 		position: "Poziție",
 		tilt_position: "Poziție înclinare",
 		temperature: "Temperatură",
+		target_temp_low: "Temperatură țintă minimă",
+		target_temp_high: "Temperatură țintă maximă",
 		humidity: "Umiditate",
 		volume: "Volum"
 	},
@@ -768,8 +786,7 @@ function S(e) {
 	let t = Xe().replace(/['"]+/g, "").replace("-", "_"), n = t.split("_")[0];
 	return Ze(e, x[x[t] ? t : x[n] ? n : "en"]) ?? Ze(e, x.en) ?? e;
 }
-//#endregion
-//#region node_modules/@lit/reactive-element/css-tag.js
+// node_modules/@lit/reactive-element/css-tag.js
 var C = globalThis, w = C.ShadowRoot && (C.ShadyCSS === void 0 || C.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, T = Symbol(), Qe = /* @__PURE__ */ new WeakMap(), $e = class {
 	constructor(e, t, n) {
 		if (this._$cssResult$ = !0, n !== T) throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");
@@ -1023,8 +1040,7 @@ var A = class extends HTMLElement {
 	firstUpdated(e) {}
 };
 A.elementStyles = [], A.shadowRootOptions = { mode: "open" }, A[D("elementProperties")] = /* @__PURE__ */ new Map(), A[D("finalized")] = /* @__PURE__ */ new Map(), ft?.({ ReactiveElement: A }), (E.reactiveElementVersions ??= []).push("2.1.2");
-//#endregion
-//#region node_modules/@lit/reactive-element/decorators/property.js
+// node_modules/@lit/reactive-element/decorators/property.js
 var mt = {
 	attribute: !0,
 	type: String,
@@ -1060,8 +1076,7 @@ function gt(e) {
 		return t.constructor.createProperty(n, e), r ? Object.getOwnPropertyDescriptor(t, n) : void 0;
 	})(e, t, n);
 }
-//#endregion
-//#region node_modules/@lit/reactive-element/decorators/state.js
+// node_modules/@lit/reactive-element/decorators/state.js
 function j(e) {
 	return gt({
 		...e,
@@ -1069,8 +1084,7 @@ function j(e) {
 		attribute: !1
 	});
 }
-//#endregion
-//#region node_modules/lit-html/lit-html.js
+// node_modules/lit-html/lit-html.js
 var M = globalThis, _t = (e) => e, N = M.trustedTypes, vt = N ? N.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, yt = "$lit$", P = `lit$${Math.random().toFixed(9).slice(2)}$`, bt = "?" + P, xt = `<${bt}>`, F = document, I = () => F.createComment(""), L = (e) => e === null || typeof e != "object" && typeof e != "function", R = Array.isArray, St = (e) => R(e) || typeof e?.[Symbol.iterator] == "function", z = "[ 	\n\f\r]", B = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, Ct = /-->/g, wt = />/g, V = RegExp(`>|${z}(?:([^\\s"'>=/]+)(${z}*=${z}*(?:[^ \t\n\f\r"'\`<>=]|("|')|))|$)`, "g"), Tt = /'/g, Et = /"/g, Dt = /^(?:script|style|textarea|title)$/i, Ot = ((e) => (t, ...n) => ({
 	_$litType$: e,
 	strings: t,
@@ -1291,9 +1305,9 @@ var Mt = class {
 	_$AI(e) {
 		K(this, e);
 	}
-}, Lt = M.litHtmlPolyfillSupport;
-Lt?.(G, q), (M.litHtmlVersions ??= []).push("3.3.3");
-var Rt = (e, t, n) => {
+};
+(0, M.litHtmlPolyfillSupport)?.(G, q), (M.litHtmlVersions ??= []).push("3.3.3");
+var Lt = (e, t, n) => {
 	let r = n?.renderBefore ?? t, i = r._$litPart$;
 	if (i === void 0) {
 		let e = n?.renderBefore ?? null;
@@ -1310,7 +1324,7 @@ var Rt = (e, t, n) => {
 	}
 	update(e) {
 		let t = this.render();
-		this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(e), this._$Do = Rt(t, this.renderRoot, this.renderOptions);
+		this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(e), this._$Do = Lt(t, this.renderRoot, this.renderOptions);
 	}
 	connectedCallback() {
 		super.connectedCallback(), this._$Do?.setConnected(!0);
@@ -1322,19 +1336,15 @@ var Rt = (e, t, n) => {
 		return H;
 	}
 };
-Z._$litElement$ = !0, Z.finalized = !0, X.litElementHydrateSupport?.({ LitElement: Z });
-var zt = X.litElementPolyfillSupport;
-zt?.({ LitElement: Z }), (X.litElementVersions ??= []).push("4.2.2");
-//#endregion
-//#region \0@oxc-project+runtime@0.148.0/helpers/esm/decorate.js
+Z._$litElement$ = !0, Z.finalized = !0, X.litElementHydrateSupport?.({ LitElement: Z }), (0, X.litElementPolyfillSupport)?.({ LitElement: Z }), (X.litElementVersions ??= []).push("4.2.2");
+// \0@oxc-project+runtime@0.161.0/helpers/esm/decorate.js
 function Q(e, t, n, r) {
 	var i = arguments.length, a = i < 3 ? t : r === null ? r = Object.getOwnPropertyDescriptor(t, n) : r, o;
 	if (typeof Reflect == "object" && typeof Reflect.decorate == "function") a = Reflect.decorate(e, t, n, r);
 	else for (var s = e.length - 1; s >= 0; s--) (o = e[s]) && (a = (i < 3 ? o(a) : i > 3 ? o(t, n, a) : o(t, n)) || a);
 	return i > 3 && a && Object.defineProperty(t, n, a), a;
 }
-//#endregion
-//#region src/big-slider-card.ts
+// src/big-slider-card.ts
 var $ = class extends Z {
 	constructor(...e) {
 		super(...e), this._config = s, this.mouseStartPos = {
@@ -1501,6 +1511,14 @@ var $ = class extends Z {
 								{
 									value: "temperature",
 									label: S("editor.attributes.temperature")
+								},
+								{
+									value: "target_temp_low",
+									label: S("editor.attributes.target_temp_low")
+								},
+								{
+									value: "target_temp_high",
+									label: S("editor.attributes.target_temp_high")
 								},
 								{
 									value: "humidity",
@@ -1765,6 +1783,10 @@ var $ = class extends Z {
 				min: 2200,
 				max: 6500
 			};
+			case "hue": return {
+				min: 0,
+				max: 360
+			};
 			default: return {};
 		}
 	}
@@ -1826,7 +1848,7 @@ var $ = class extends Z {
 		});
 	}
 	disconnectedCallback() {
-		this.removeEventListener("contextmenu", this._handleContextMenu), clearTimeout(this.holdTimer), clearTimeout(this.pressTimeout), clearTimeout(this.updateTimeout), this.holdTimer = 0, this.pressTimeout = 0, this.updateTimeout = 0, this._clearImmediateUpdate(), this.slideGesture?.removeListeners(), this.slideGesture = void 0, super.disconnectedCallback();
+		this.removeEventListener("contextmenu", this._handleContextMenu), clearTimeout(this.holdTimer), clearTimeout(this.pressTimeout), clearTimeout(this.updateTimeout), this.holdTimer = 0, this.pressTimeout = 0, this.updateTimeout = 0, this._clearImmediateUpdate(), this._unpress(), this.isHold = !1, this.isTap = !1, this.hasValidSlide = !1, this._shouldUpdate = !0, this.slideGesture?.removeListeners(), this.slideGesture = void 0, super.disconnectedCallback();
 	}
 	_updateValue() {
 		let e = this._config.vertical === !0, t = e ? this.containerHeight : this.containerWidth;
@@ -1942,15 +1964,18 @@ var $ = class extends Z {
 		}
 		this.style.setProperty("--bsc-entity-color", e), this.style.setProperty("--bsc-brightness-ui", t), this.style.setProperty("--bsc-icon-brightness", this._config.constant_icon_color === !0 ? "100%" : t), n && this._config.icon_color ? this.style.setProperty("--bsc-icon-color", this._config.icon_color) : !n && this._config.icon_off_color ? this.style.setProperty("--bsc-icon-color", this._config.icon_off_color) : this.style.removeProperty("--bsc-icon-color");
 	}
-	_getValue() {
+	_deriveState() {
 		if (!this._shouldUpdate) return;
 		let e = this._effectiveState, t = this._effectiveStatus, n = this._config?.attribute;
-		if (this._isUnavailable(t)) this._effectiveMin = 0, this._effectiveMax = 0, this.style.setProperty("--bsc-opacity", "0.5");
+		if (this._isUnavailable(t)) this._effectiveMin = 0, this._effectiveMax = 0;
 		else {
 			let t = this._getEntityRange(e);
-			this._effectiveMin = this.customMin ?? t.min, this._effectiveMax = this.customMax ?? t.max, this.style.removeProperty("--bsc-opacity");
+			this._effectiveMin = this.customMin ?? t.min, this._effectiveMax = this.customMax ?? t.max;
 		}
-		this.currentValue = this._getEntityValue(e, n), this._checklimits(), this._updateSlider();
+		this.currentValue = this._getEntityValue(e, n), this._checklimits();
+	}
+	_getValue() {
+		this._shouldUpdate && (this._deriveState(), this._isUnavailable(this._effectiveStatus) ? this.style.setProperty("--bsc-opacity", "0.5") : this.style.removeProperty("--bsc-opacity"), this._updateSlider());
 	}
 	_setValue() {
 		if (!this._state) return;
@@ -1984,7 +2009,7 @@ var $ = class extends Z {
 			case "color_temp_kelvin": i = Math.round(e);
 		}
 		let a = { entity_id: this._state.entity_id };
-		r ? (a[t] = i, typeof this._config.transition == "number" && (a.transition = this._config.transition), this._hass.callService("light", "turn_on", a)) : this._hass.callService("light", "turn_off", a);
+		typeof this._config.transition == "number" && (a.transition = this._config.transition), r ? (a[t] = i, this._hass.callService("light", "turn_on", a)) : this._hass.callService("light", "turn_off", a);
 	}
 	_getEntityValue(e, t) {
 		let n = this._getDomain(e.entity_id), r = e.state;
@@ -2098,8 +2123,12 @@ var $ = class extends Z {
 	_getEntityRange(e) {
 		let t = this._getDomain(e.entity_id), n = this._config.attribute;
 		if (n === "color_temp_kelvin") return {
-			min: 2200,
-			max: 6500
+			min: this._toNumber(e.attributes?.min_color_temp_kelvin, 2200),
+			max: this._toNumber(e.attributes?.max_color_temp_kelvin, 6500)
+		};
+		if (n === "hue") return {
+			min: 0,
+			max: 360
 		};
 		switch (t) {
 			case "number":
@@ -2151,8 +2180,11 @@ var $ = class extends Z {
 			this.updateTimeout = 0, this._shouldUpdate = !0, this.shadowRoot?.getElementById("slider")?.classList?.add("animate"), this.requestUpdate();
 		}, e ? this._config.settle_time : 0);
 	}
+	willUpdate() {
+		this._deriveState();
+	}
 	updated() {
-		this._getValue(), this._updateColors(), this._updateHostAttributes();
+		this._shouldUpdate && (this._isUnavailable(this._effectiveStatus) ? this.style.setProperty("--bsc-opacity", "0.5") : this.style.removeProperty("--bsc-opacity"), this._updateSlider()), this._updateColors(), this._updateHostAttributes();
 	}
 	_updateHostAttributes() {
 		let e = this._effectiveState;
@@ -2302,6 +2334,11 @@ var $ = class extends Z {
         outline: 0;
       }
 
+      #container:focus-visible {
+        outline: 2px solid var(--bsc-active-color, var(--primary-color));
+        outline-offset: -2px;
+      }
+
       #slider {
         height: 100%;
         position: absolute;
@@ -2439,4 +2476,3 @@ Q([j()], $.prototype, "_config", void 0), Q([j()], $.prototype, "_entity", void 
 		}
 	} : null
 }), window.dispatchEvent(new CustomEvent("ll-rebuild"));
-//#endregion

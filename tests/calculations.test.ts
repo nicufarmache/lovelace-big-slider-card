@@ -53,6 +53,11 @@ describe('configuration and calculations', () => {
       'min_slide_time', 'hold_time', 'settle_time', 'immediate_update',
       'tap_action', 'hold_action',
     ]));
+
+    const displaySection = form.schema.find((item: any) => item.name === 'display') as any;
+    const attrField = displaySection.schema.find((item: any) => item.name === 'attribute');
+    const attrValues = attrField.selector.select.options.map((opt: { value: string }) => opt.value);
+    expect(attrValues).toEqual(expect.arrayContaining(['target_temp_low', 'target_temp_high']));
   });
 
   it('calculates horizontal and range drag values without rounding', () => {
@@ -141,6 +146,22 @@ describe('configuration and calculations', () => {
     const light = createEntity('light.test', 'on', { color_temp_kelvin: 3000 });
     const kelvinCard = createCard(light, { attribute: 'color_temp_kelvin' }).card;
     expect(kelvinCard._getRange()).toEqual({ min: 2200, max: 6500 });
+
+    const customKelvinLight = createEntity('light.custom_kelvin', 'on', {
+      color_temp_kelvin: 4000,
+      min_color_temp_kelvin: 2700,
+      max_color_temp_kelvin: 5000,
+    });
+    const customKelvinCard = createCard(customKelvinLight, { attribute: 'color_temp_kelvin' }).card;
+    customKelvinCard._getValue();
+    expect(customKelvinCard._getRange()).toEqual({ min: 2700, max: 5000 });
+
+    const hueLight = createEntity('light.hue', 'on', { hs_color: [210.5, 80] });
+    const hueCard = createCard(hueLight, { attribute: 'hue' }).card;
+    hueCard._getValue();
+    expect(hueCard._getRange()).toEqual({ min: 0, max: 360 });
+    expect(getCurrentValue(hueCard)).toBeCloseTo(210.5);
+
     expect(DEFAULT_CONFIG.min).toBe(0);
   });
 

@@ -61,13 +61,23 @@ describe('actions and lifecycle', () => {
     await mount(card);
 
     card._press();
+    card._stopUpdates();
     card._startUpdates(true);
     card._scheduleImmediateUpdate();
+    Reflect.set(card, 'isHold', true);
+    Reflect.set(card, 'isTap', true);
+    Reflect.set(card, 'hasValidSlide', true);
     Reflect.set(card, 'holdTimer', window.setTimeout(() => undefined, 600));
     expect(vi.getTimerCount()).toBeGreaterThanOrEqual(4);
 
     card.remove();
     expect(vi.getTimerCount()).toBe(0);
+    expect(card.hasAttribute('pressed')).toBe(false);
+    expect(card.hasAttribute('half-pressed')).toBe(false);
+    expect(Reflect.get(card, 'isHold')).toBe(false);
+    expect(Reflect.get(card, 'isTap')).toBe(false);
+    expect(Reflect.get(card, 'hasValidSlide')).toBe(false);
+    expect(Reflect.get(card, '_shouldUpdate')).toBe(true);
   });
 
   it('blocks the context menu', () => {
