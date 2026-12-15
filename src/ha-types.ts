@@ -2,8 +2,8 @@ import {
   Auth,
   Connection,
   HassConfig,
-  HassEntities,
-  HassEntity,
+  HassEntityStates,
+  HassEntityState,
   HassServices,
   HassServiceTarget,
   MessageBase,
@@ -28,7 +28,7 @@ export interface HomeAssistant {
   auth: Auth & { external?: any };
   connection: Connection;
   connected: boolean;
-  states: HassEntities;
+  states: HassEntityStates;
   entities: { [id: string]: any };
   devices: { [id: string]: any };
   areas: { [id: string]: any };
@@ -76,11 +76,11 @@ export interface HomeAssistant {
     configFlow?: any
   ): Promise<any>;
   loadFragmentTranslation(fragment: string): Promise<any | undefined>;
-  formatEntityState(stateObj: HassEntity, state?: string): string;
+  formatEntityState(stateObj: HassEntityState, state?: string): string;
   formatEntityAttributeValue(
-    stateObj: HassEntity,
+    stateObj: HassEntityState,
     attribute: string,
     value?: any
   ): string;
-  formatEntityAttributeName(stateObj: HassEntity, attribute: string): string;
+  formatEntityAttributeName(stateObj: HassEntityState, attribute: string): string;
 }

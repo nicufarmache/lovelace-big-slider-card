@@ -1,5 +1,5 @@
 import { SlideGesture, type SlideGestureEvent } from '@nicufarmache/slide-gesture';
-import type { HassEntity } from "home-assistant-js-websocket";
+import type { HassEntityState } from "home-assistant-js-websocket";
 import type { HomeAssistant } from './ha-types';
 import type { BigSliderCardConfig, MousePos } from './types';
 import { DEFAULT_CONFIG, SUPPORTED_DOMAINS, TAP_THRESHOLD } from './const';
@@ -25,7 +25,7 @@ type StyleValue = string | number | null | undefined;
 export class BigSliderCard extends LitElement {
   @state() private _config: BigSliderCardConfig = DEFAULT_CONFIG;
   @state() private _entity?: string;
-  @state() private _state?: HassEntity;
+  @state() private _state?: HassEntityState;
   private _hass?: HomeAssistant;
   private mouseStartPos: MousePos = { x: 0, y: 0 };
   private mousePos: MousePos = { x: 0, y: 0 };
@@ -446,7 +446,7 @@ export class BigSliderCard extends LitElement {
     this._state = hass.states[this._entity];
   }
 
-  private get _effectiveState(): HassEntity {
+  private get _effectiveState(): HassEntityState {
     if (this._state) {
       return this._state;
     }
@@ -1033,7 +1033,7 @@ export class BigSliderCard extends LitElement {
     }
   }
 
-  _getEntityValue(stateObj: HassEntity, attr: string): number {
+  _getEntityValue(stateObj: HassEntityState, attr: string): number {
     const domain = this._getDomain(stateObj.entity_id);
     const status = stateObj.state;
 
@@ -1077,7 +1077,7 @@ export class BigSliderCard extends LitElement {
     }
   }
 
-  _getLightValue(stateObj: HassEntity, attr: string): number {
+  _getLightValue(stateObj: HassEntityState, attr: string): number {
     switch (attr) {
       case 'brightness':
         return 100 * (stateObj.attributes.brightness ?? 255) / 255;
@@ -1184,7 +1184,7 @@ export class BigSliderCard extends LitElement {
     }
   }
 
-  _getEntityRange(stateObj: HassEntity): SliderRange {
+  _getEntityRange(stateObj: HassEntityState): SliderRange {
     const domain = this._getDomain(stateObj.entity_id);
     const attr = this._config.attribute;
 
