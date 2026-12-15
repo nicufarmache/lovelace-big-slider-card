@@ -186,4 +186,37 @@ describe('rendering and visual options', () => {
     expect((climateCard.constructor as typeof import('../src/big-slider-card').BigSliderCard).styles.cssText)
       .toContain('#container:focus-visible');
   });
+
+  it('updates or clears entity state when setConfig changes or removes entity', async () => {
+    const first = createEntity('light.first', 'on', { friendly_name: 'First Light', brightness: 128 });
+    const second = createEntity('light.second', 'on', { friendly_name: 'Second Light', brightness: 204 });
+    const { card, hass } = createCard(first);
+    hass.states[second.entity_id] = second;
+    await mount(card);
+    expect(card.shadowRoot?.querySelector('#name')?.textContent).toBe('First Light');
+
+    card.setConfig({ entity: 'light.second' });
+    await card.updateComplete;
+    expect(card.shadowRoot?.querySelector('#name')?.textContent).toBe('Second Light');
+
+    card.setConfig({});
+    await card.updateComplete;
+    expect(card.shadowRoot?.querySelector('#name')?.textContent).toBe('Example Light');
+  });
+
+  it('preserves dragged percentage text on an off light while updates are paused', async () => {
+    const entity = createEntity('light.off_drag', 'off', { brightness: 0 });
+    const { card } = createCard(entity, { show_percentage: true });
+    await mount(card);
+    const percentage = card.shadowRoot?.querySelector('#percentage') as HTMLElement;
+    expect(percentage.textContent).toBe('off');
+
+    card._stopUpdates();
+    Reflect.set(card, 'currentValue', 65);
+    card._updateSlider();
+    expect(percentage.textContent).toBe('65%');
+
+    card._updateColors();
+    expect(percentage.textContent).toBe('65%');
+  });
 });

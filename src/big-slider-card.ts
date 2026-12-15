@@ -396,6 +396,9 @@ export class BigSliderCard extends LitElement {
     this._effectiveMin = this.customMin ?? this._config.min;
     this._effectiveMax = this.customMax ?? this._config.max;
     this._entity = this._config.entity;
+    this._state = this._entity && this._hass?.states
+      ? this._hass.states[this._entity]
+      : undefined;
     this._applyStaticStyles();
 
     if (this.isConnected) {
@@ -442,7 +445,10 @@ export class BigSliderCard extends LitElement {
 
   set hass(hass: HomeAssistant) {
     this._hass = hass;
-    if (!this._entity || !hass?.states) return;
+    if (!this._entity || !hass?.states) {
+      this._state = undefined;
+      return;
+    }
     this._state = hass.states[this._entity];
   }
 
@@ -569,6 +575,7 @@ export class BigSliderCard extends LitElement {
 
     if (handled) {
       evt.preventDefault();
+      if (this._isUnavailable(this._effectiveStatus)) return;
       this.currentValue = this._snapValueToStep(newValue, step);
       this._checklimits();
       this._updateSlider();
@@ -918,7 +925,7 @@ export class BigSliderCard extends LitElement {
     }
 
     const percentage = this.shadowRoot?.getElementById('percentage');
-    if (domain === 'light' && !isActive) {
+    if (this._shouldUpdate && domain === 'light' && !isActive) {
       const stateText = stateObj
         ? (this._hass && typeof this._hass.formatEntityState === 'function'
             ? this._hass.formatEntityState(stateObj)
@@ -1152,13 +1159,13 @@ export class BigSliderCard extends LitElement {
 
         if (attr === 'target_temp_low') {
           params.target_temp_low = snapped;
-          const currentHigh = Number(this._state?.attributes?.target_temp_high);
+          const currentHigh = this._toNumber(this._state?.attributes?.target_temp_high, Number.NaN);
           if (Number.isFinite(currentHigh)) {
             params.target_temp_high = Math.max(snapped, currentHigh);
           }
         } else if (attr === 'target_temp_high') {
           params.target_temp_high = snapped;
-          const currentLow = Number(this._state?.attributes?.target_temp_low);
+          const currentLow = this._toNumber(this._state?.attributes?.target_temp_low, Number.NaN);
           if (Number.isFinite(currentLow)) {
             params.target_temp_low = Math.min(snapped, currentLow);
           }
@@ -1224,6 +1231,12 @@ export class BigSliderCard extends LitElement {
   }
 
   _toNumber(value: unknown, fallback: number): number {
+    if (value === null || value === undefined || typeof value === 'boolean') {
+      return fallback;
+    }
+    if (typeof value === 'string' && value.trim() === '') {
+      return fallback;
+    }
     const numericValue = Number(value);
     return Number.isFinite(numericValue) ? numericValue : fallback;
   }

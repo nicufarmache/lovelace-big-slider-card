@@ -8,7 +8,6 @@ homeassistant:
 frontend:
   extra_module_url:
     - /local/cache-buster.js
-    - /local/big-slider-card.js?v=1788439673
 
 lovelace:
   mode: storage

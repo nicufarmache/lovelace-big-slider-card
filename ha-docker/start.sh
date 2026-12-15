@@ -34,11 +34,6 @@ echo "==> Applying cache-busting tag (v=${CACHE_BUST})..."
 
 node -e "
 const fs = require('fs');
-const confPath = 'ha-docker/config/configuration.yaml';
-let conf = fs.readFileSync(confPath, 'utf8');
-conf = conf.replace(/\/local\/big-slider-card\.js(\?v=[^\n]*)?/, '/local/big-slider-card.js?v=${CACHE_BUST}');
-fs.writeFileSync(confPath, conf);
-
 const resPath = 'ha-docker/config/.storage/lovelace_resources';
 if (fs.existsSync(resPath)) {
   const res = JSON.parse(fs.readFileSync(resPath, 'utf8'));

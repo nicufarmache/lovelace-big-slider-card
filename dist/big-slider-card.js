@@ -1382,7 +1382,10 @@ var $ = class extends Z {
 					e.preventDefault(), this._handleTap();
 					return;
 			}
-			c && (e.preventDefault(), this.currentValue = this._snapValueToStep(s, i), this._checklimits(), this._updateSlider(), this._stopUpdates(), this._setValue(), this._startUpdates(!0));
+			if (c) {
+				if (e.preventDefault(), this._isUnavailable(this._effectiveStatus)) return;
+				this.currentValue = this._snapValueToStep(s, i), this._checklimits(), this._updateSlider(), this._stopUpdates(), this._setValue(), this._startUpdates(!0);
+			}
 		}, this._handlePointer = (e, t) => {
 			this.mousePos = {
 				x: e.pageX,
@@ -1775,7 +1778,7 @@ var $ = class extends Z {
 			attribute: n,
 			...r,
 			...e
-		}, this._effectiveMin = this.customMin ?? this._config.min, this._effectiveMax = this.customMax ?? this._config.max, this._entity = this._config.entity, this._applyStaticStyles(), this.isConnected && this._setupSlideGesture();
+		}, this._effectiveMin = this.customMin ?? this._config.min, this._effectiveMax = this.customMax ?? this._config.max, this._entity = this._config.entity, this._state = this._entity && this._hass?.states ? this._hass.states[this._entity] : void 0, this._applyStaticStyles(), this.isConnected && this._setupSlideGesture();
 	}
 	_getAttributeDefaults(e, t) {
 		switch (e) {
@@ -1808,7 +1811,7 @@ var $ = class extends Z {
 		}
 	}
 	set hass(e) {
-		this._hass = e, this._entity && e?.states && (this._state = e.states[this._entity]);
+		this._hass = e, this._state = !this._entity || !e?.states ? void 0 : e.states[this._entity];
 	}
 	get _effectiveState() {
 		return this._state ? this._state : {
@@ -1958,7 +1961,7 @@ var $ = class extends Z {
 			n = !0, e = i ? `rgb(${i.join(",")})` : "var(--bsc-active-color)", o && (t = `${100 * o / 510 + 50}%`);
 		} else e = "var(--bsc-off-color)";
 		let o = this.shadowRoot?.getElementById("percentage");
-		if (a === "light" && !n) {
+		if (this._shouldUpdate && a === "light" && !n) {
 			let e = r ? this._hass && typeof this._hass.formatEntityState == "function" ? this._hass.formatEntityState(r) : r.state : S("common.off");
 			o && (o.textContent = e);
 		}
@@ -2096,11 +2099,11 @@ var $ = class extends Z {
 				let e = this._snapValueToStep(n, this._state?.attributes?.target_temp_step), i = { entity_id: r };
 				if (t === "target_temp_low") {
 					i.target_temp_low = e;
-					let t = Number(this._state?.attributes?.target_temp_high);
+					let t = this._toNumber(this._state?.attributes?.target_temp_high, NaN);
 					Number.isFinite(t) && (i.target_temp_high = Math.max(e, t));
 				} else if (t === "target_temp_high") {
 					i.target_temp_high = e;
-					let t = Number(this._state?.attributes?.target_temp_low);
+					let t = this._toNumber(this._state?.attributes?.target_temp_low, NaN);
 					Number.isFinite(t) && (i.target_temp_low = Math.min(e, t));
 				} else i.temperature = e;
 				this._hass.callService("climate", "set_temperature", i);
@@ -2155,6 +2158,7 @@ var $ = class extends Z {
 		}
 	}
 	_toNumber(e, t) {
+		if (e == null || typeof e == "boolean" || typeof e == "string" && e.trim() === "") return t;
 		let n = Number(e);
 		return Number.isFinite(n) ? n : t;
 	}

@@ -198,4 +198,22 @@ describe('actions and lifecycle', () => {
     card._stopUpdates();
     expect(Reflect.get(card, 'updateTimeout')).toBe(0);
   });
+
+  it('does not call _setValue on keyboard slider keys when entity is unavailable', () => {
+    const entity = createEntity('light.offline', 'unavailable', {});
+    const { card } = createCard(entity);
+    const setValueSpy = vi.spyOn(card, '_setValue');
+    const handleTapSpy = vi.spyOn(card, '_handleTap');
+
+    for (const key of ['ArrowRight', 'ArrowLeft', 'Home', 'End', 'PageUp', 'PageDown']) {
+      const evt = new KeyboardEvent('keydown', { key, cancelable: true });
+      card._handleKeyDown(evt);
+      expect(evt.defaultPrevented).toBe(true);
+    }
+    expect(setValueSpy).not.toHaveBeenCalled();
+
+    const enterEvt = new KeyboardEvent('keydown', { key: 'Enter', cancelable: true });
+    card._handleKeyDown(enterEvt);
+    expect(handleTapSpy).toHaveBeenCalledTimes(1);
+  });
 });

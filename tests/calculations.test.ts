@@ -238,4 +238,25 @@ describe('configuration and calculations', () => {
     expect(Reflect.get(card, '_config').min).toBe(initialConfigMin);
     expect(Reflect.get(card, '_config').max).toBe(initialConfigMax);
   });
+
+  it('uses fallback instead of 0 for null, empty, or boolean numeric attributes', () => {
+    const card = new BigSliderCard();
+    expect(card._toNumber(null, 2200)).toBe(2200);
+    expect(card._toNumber(undefined, 2200)).toBe(2200);
+    expect(card._toNumber('', 2200)).toBe(2200);
+    expect(card._toNumber('   ', 2200)).toBe(2200);
+    expect(card._toNumber(false, 2200)).toBe(2200);
+    expect(card._toNumber(true, 2200)).toBe(2200);
+    expect(card._toNumber(0, 2200)).toBe(0);
+    expect(card._toNumber('0', 2200)).toBe(0);
+
+    const nullKelvinLight = createEntity('light.null_kelvin', 'off', {
+      color_temp_kelvin: null,
+      min_color_temp_kelvin: null,
+      max_color_temp_kelvin: null,
+    });
+    const { card: kelvinCard } = createCard(nullKelvinLight, { attribute: 'color_temp_kelvin' });
+    kelvinCard._getValue();
+    expect(kelvinCard._getRange()).toEqual({ min: 2200, max: 6500 });
+  });
 });

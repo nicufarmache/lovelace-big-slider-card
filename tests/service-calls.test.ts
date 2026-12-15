@@ -207,4 +207,28 @@ describe('Home Assistant values and service calls', () => {
       target_temp_low: 20,
     });
   });
+
+  it('omits null companion setpoints for climate target_temp_low and target_temp_high', () => {
+    const entity = createEntity('climate.test', 'heat', {
+      target_temp_low: null,
+      target_temp_high: null,
+      target_temp_step: 0.5,
+    });
+
+    const highFixture = createCard(entity, { attribute: 'target_temp_high' });
+    setCurrentValue(highFixture.card, 24);
+    highFixture.card._setValue();
+    expect(highFixture.callService).toHaveBeenLastCalledWith('climate', 'set_temperature', {
+      entity_id: 'climate.test',
+      target_temp_high: 24,
+    });
+
+    const lowFixture = createCard(entity, { attribute: 'target_temp_low' });
+    setCurrentValue(lowFixture.card, 19);
+    lowFixture.card._setValue();
+    expect(lowFixture.callService).toHaveBeenLastCalledWith('climate', 'set_temperature', {
+      entity_id: 'climate.test',
+      target_temp_low: 19,
+    });
+  });
 });
