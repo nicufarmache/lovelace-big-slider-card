@@ -1,4 +1,4 @@
-import type { HassEntity } from 'home-assistant-js-websocket';
+import type { HassEntityState } from 'home-assistant-js-websocket';
 import { vi, type Mock } from 'vitest';
 import { BigSliderCard } from '../src/big-slider-card';
 import type { HomeAssistant } from '../src/ha-types';
@@ -10,7 +10,7 @@ export function createEntity(
   entityId: string,
   state = 'on',
   attributes: Record<string, unknown> = {},
-): HassEntity {
+): HassEntityState {
   return {
     entity_id: entityId,
     state,
@@ -21,10 +21,10 @@ export function createEntity(
     last_changed: '',
     last_updated: '',
     context: { id: '', parent_id: null, user_id: null },
-  } as HassEntity;
+  } as HassEntityState;
 }
 
-export function createHass(...entities: HassEntity[]): {
+export function createHass(...entities: HassEntityState[]): {
   hass: HomeAssistant;
   callService: ServiceCallMock;
 } {
@@ -33,14 +33,14 @@ export function createHass(...entities: HassEntity[]): {
   const hass = {
     states,
     callService,
-    formatEntityState: (entity: HassEntity) => entity.state,
+    formatEntityState: (entity: HassEntityState) => entity.state,
   } as unknown as HomeAssistant;
 
   return { hass, callService };
 }
 
 export function createCard(
-  entity: HassEntity,
+  entity: HassEntityState,
   config: Partial<BigSliderCardConfig> = {},
 ): { card: BigSliderCard; callService: ServiceCallMock; hass: HomeAssistant } {
   const card = new BigSliderCard();
