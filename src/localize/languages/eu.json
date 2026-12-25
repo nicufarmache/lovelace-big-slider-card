@@ -1,0 +1,73 @@
+{
+  "common": {
+    "version": "Bertsioa",
+    "invalid_configuration": "Konfigurazio baliogabea",
+    "no_entity": "Entitatea ez dago erabilgarri",
+    "off": "Itzalita"
+  },
+  "editor": {
+    "sections": {
+      "display": "Bistaratze-aukerak",
+      "styling": "Estilo pertsonalizatua",
+      "behavior": "Portaera / Ekintzak"
+    },
+    "attributes": {
+      "brightness": "Distira",
+      "red": "Gorria",
+      "green": "Berdea",
+      "blue": "Urdina",
+      "hue": "Tonua",
+      "saturation": "Saturazioa",
+      "color_temp_kelvin": "Kolore-tenperatura kelvinetan",
+      "value": "Balioa",
+      "percentage": "Ehunekoa",
+      "position": "Posizioa",
+      "tilt_position": "Inklinazio-posizioa",
+      "temperature": "Tenperatura",
+      "target_temp_low": "Helburuko tenperatura minimoa",
+      "target_temp_high": "Helburuko tenperatura maximoa",
+      "humidity": "Hezetasuna",
+      "volume": "Bolumena"
+    },
+    "labels": {
+      "colorize": "Koloreztatu egoeraren arabera",
+      "show_percentage": "Erakutsi ehunekoaren testua",
+      "bold_text": "Testu lodia",
+      "no_scale": "Desgaitu tamaina-aldaketa sakatzean",
+      "no_transition_animation": "Desgaitu trantsizio-animazioa",
+      "vertical": "Graduatzaile bertikala",
+      "min_slide_time": "Gutxieneko irristatze-denbora",
+      "hold_time": "Sakatuta mantentzeko denbora",
+      "settle_time": "Egonkortze-denbora",
+      "immediate_update": "Eguneratu graduatzailea irristatzen den bitartean",
+      "background_color": "Atzeko planoaren kolorea",
+      "height": "Altuera",
+      "width": "Zabalera",
+      "text_color": "Testuaren kolorea",
+      "icon_color": "Ikonoaren kolorea",
+      "icon_off_color": "Ikonoaren kolorea itzalita dagoenean",
+      "constant_icon_color": "Ikonoaren kolore finkoa",
+      "show_icon_halo": "Erakutsi ikonoaren aureola",
+      "use_alternative_slider_color": "Erabili graduatzailearen ordezko kolorea",
+      "icon_size": "Ikonoaren tamaina",
+      "icon_box_size": "Ikonoaren koadroaren tamaina",
+      "slider_opacity": "Graduatzailearen opakotasuna",
+      "text_size": "Testuaren tamaina",
+      "border_color": "Ertzaren kolorea",
+      "border_radius": "Ertzaren erradioa",
+      "border_style": "Ertzaren estiloa",
+      "border_width": "Ertzaren zabalera",
+      "color": "Graduatzailearen kolorea"
+    }
+  },
+  "errors": {
+    "unsupported_domain": "Zehaztu graduatzailearekin bateragarria den entitate bat"
+  },
+  "preview": {
+    "example_light": "Adibide gisako argia"
+  },
+  "card": {
+    "name": "Graduatzaile handiaren txartela",
+    "description": "Graduatzaile handiko txartela argientzat, haizagailuentzat, pertsianentzat eta kontrola daitezkeen beste entitate batzuentzat."
+  }
+}
