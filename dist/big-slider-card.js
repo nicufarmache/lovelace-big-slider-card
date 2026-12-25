@@ -158,17 +158,17 @@ var e = Object.defineProperty, t = (t, n) => {
 	card: te
 }, re = /* @__PURE__ */ t({
 	card: () => se,
-	common: () => ie,
+	common: () => f,
 	default: () => ce,
-	editor: () => f,
+	editor: () => ie,
 	errors: () => ae,
 	preview: () => oe
-}), ie = {
+}), f = {
 	version: "Version",
 	invalid_configuration: "Ungültige Konfiguration",
 	no_entity: "Entität nicht verfügbar",
 	off: "Aus"
-}, f = {
+}, ie = {
 	sections: {
 		display: "Anzeigeoptionen",
 		styling: "Benutzerdefiniertes Styling",
@@ -226,8 +226,8 @@ var e = Object.defineProperty, t = (t, n) => {
 	name: "Big Slider Card",
 	description: "Große Schiebereglerkarte für Lichter, Ventilatoren, Rollos und andere steuerbare Entitäten."
 }, ce = {
-	common: ie,
-	editor: f,
+	common: f,
+	editor: ie,
 	errors: ae,
 	preview: oe,
 	card: se
@@ -314,11 +314,86 @@ var e = Object.defineProperty, t = (t, n) => {
 	errors: () => ye,
 	preview: () => be
 }), _e = {
+	version: "Bertsioa",
+	invalid_configuration: "Konfigurazio baliogabea",
+	no_entity: "Entitatea ez dago erabilgarri",
+	off: "Itzalita"
+}, ve = {
+	sections: {
+		display: "Bistaratze-aukerak",
+		styling: "Estilo pertsonalizatua",
+		behavior: "Portaera / Ekintzak"
+	},
+	attributes: {
+		brightness: "Distira",
+		red: "Gorria",
+		green: "Berdea",
+		blue: "Urdina",
+		hue: "Tonua",
+		saturation: "Saturazioa",
+		color_temp_kelvin: "Kolore-tenperatura kelvinetan",
+		value: "Balioa",
+		percentage: "Ehunekoa",
+		position: "Posizioa",
+		tilt_position: "Inklinazio-posizioa",
+		temperature: "Tenperatura",
+		target_temp_low: "Helburuko tenperatura minimoa",
+		target_temp_high: "Helburuko tenperatura maximoa",
+		humidity: "Hezetasuna",
+		volume: "Bolumena"
+	},
+	labels: {
+		colorize: "Koloreztatu egoeraren arabera",
+		show_percentage: "Erakutsi ehunekoaren testua",
+		bold_text: "Testu lodia",
+		no_scale: "Desgaitu tamaina-aldaketa sakatzean",
+		no_transition_animation: "Desgaitu trantsizio-animazioa",
+		vertical: "Graduatzaile bertikala",
+		min_slide_time: "Gutxieneko irristatze-denbora",
+		hold_time: "Sakatuta mantentzeko denbora",
+		settle_time: "Egonkortze-denbora",
+		immediate_update: "Eguneratu graduatzailea irristatzen den bitartean",
+		background_color: "Atzeko planoaren kolorea",
+		height: "Altuera",
+		width: "Zabalera",
+		text_color: "Testuaren kolorea",
+		icon_color: "Ikonoaren kolorea",
+		icon_off_color: "Ikonoaren kolorea itzalita dagoenean",
+		constant_icon_color: "Ikonoaren kolore finkoa",
+		show_icon_halo: "Erakutsi ikonoaren aureola",
+		use_alternative_slider_color: "Erabili graduatzailearen ordezko kolorea",
+		icon_size: "Ikonoaren tamaina",
+		icon_box_size: "Ikonoaren koadroaren tamaina",
+		slider_opacity: "Graduatzailearen opakotasuna",
+		text_size: "Testuaren tamaina",
+		border_color: "Ertzaren kolorea",
+		border_radius: "Ertzaren erradioa",
+		border_style: "Ertzaren estiloa",
+		border_width: "Ertzaren zabalera",
+		color: "Graduatzailearen kolorea"
+	}
+}, ye = { unsupported_domain: "Zehaztu graduatzailearekin bateragarria den entitate bat" }, be = { example_light: "Adibide gisako argia" }, xe = {
+	name: "Graduatzaile handiaren txartela",
+	description: "Graduatzaile handiko txartela argientzat, haizagailuentzat, pertsianentzat eta kontrola daitezkeen beste entitate batzuentzat."
+}, Se = {
+	common: _e,
+	editor: ve,
+	errors: ye,
+	preview: be,
+	card: xe
+}, Ce = /* @__PURE__ */ t({
+	card: () => Oe,
+	common: () => we,
+	default: () => ke,
+	editor: () => Te,
+	errors: () => Ee,
+	preview: () => De
+}), we = {
 	version: "Version",
 	invalid_configuration: "Configuration invalide",
 	no_entity: "Entité non disponible",
 	off: "Éteint"
-}, ve = {
+}, Te = {
 	sections: {
 		display: "Options d'affichage",
 		styling: "Style personnalisé",
@@ -372,28 +447,28 @@ var e = Object.defineProperty, t = (t, n) => {
 		border_width: "Largeur de bordure",
 		color: "Couleur du curseur"
 	}
-}, ye = { unsupported_domain: "Spécifiez une entité compatible avec le curseur" }, be = { example_light: "Lumière d'exemple" }, xe = {
+}, Ee = { unsupported_domain: "Spécifiez une entité compatible avec le curseur" }, De = { example_light: "Lumière d'exemple" }, Oe = {
 	name: "Big Slider Card",
 	description: "Grande carte de curseur pour lumières, ventilateurs, volets et autres entités contrôlables."
-}, Se = {
-	common: _e,
-	editor: ve,
-	errors: ye,
-	preview: be,
-	card: xe
-}, Ce = /* @__PURE__ */ t({
-	card: () => Oe,
-	common: () => we,
-	default: () => ke,
-	editor: () => Te,
-	errors: () => Ee,
-	preview: () => De
-}), we = {
+}, ke = {
+	common: we,
+	editor: Te,
+	errors: Ee,
+	preview: De,
+	card: Oe
+}, Ae = /* @__PURE__ */ t({
+	card: () => Fe,
+	common: () => je,
+	default: () => Ie,
+	editor: () => Me,
+	errors: () => Ne,
+	preview: () => Pe
+}), je = {
 	version: "Versione",
 	invalid_configuration: "Configurazione non valida",
 	no_entity: "Entità non disponibile",
 	off: "Spento"
-}, Te = {
+}, Me = {
 	sections: {
 		display: "Opzioni di visualizzazione",
 		styling: "Stile personalizzato",
@@ -447,28 +522,28 @@ var e = Object.defineProperty, t = (t, n) => {
 		border_width: "Spessore bordo",
 		color: "Colore del cursore"
 	}
-}, Ee = { unsupported_domain: "Specifica un'entità supportata dal cursore" }, De = { example_light: "Luce di esempio" }, Oe = {
+}, Ne = { unsupported_domain: "Specifica un'entità supportata dal cursore" }, Pe = { example_light: "Luce di esempio" }, Fe = {
 	name: "Big Slider Card",
 	description: "Scheda con cursore grande per luci, ventilatori, tapparelle e altre entità controllabili."
-}, ke = {
-	common: we,
-	editor: Te,
-	errors: Ee,
-	preview: De,
-	card: Oe
-}, Ae = /* @__PURE__ */ t({
-	card: () => Fe,
-	common: () => je,
-	default: () => Ie,
-	editor: () => Me,
-	errors: () => Ne,
-	preview: () => Pe
-}), je = {
+}, Ie = {
+	common: je,
+	editor: Me,
+	errors: Ne,
+	preview: Pe,
+	card: Fe
+}, Le = /* @__PURE__ */ t({
+	card: () => g,
+	common: () => Re,
+	default: () => ze,
+	editor: () => p,
+	errors: () => m,
+	preview: () => h
+}), Re = {
 	version: "Versie",
 	invalid_configuration: "Ongeldige configuratie",
 	no_entity: "Entiteit niet beschikbaar",
 	off: "Uit"
-}, Me = {
+}, p = {
 	sections: {
 		display: "Weergaveopties",
 		styling: "Aangepaste stijl",
@@ -522,28 +597,28 @@ var e = Object.defineProperty, t = (t, n) => {
 		border_width: "Randbreedte",
 		color: "Schuifregelaarkleur"
 	}
-}, Ne = { unsupported_domain: "Geef een ondersteunde schuifregelaar-entiteit op" }, Pe = { example_light: "Voorbeeldlamp" }, Fe = {
+}, m = { unsupported_domain: "Geef een ondersteunde schuifregelaar-entiteit op" }, h = { example_light: "Voorbeeldlamp" }, g = {
 	name: "Big Slider Card",
 	description: "Grote schuifregelaar-kaart voor lampen, ventilatoren, rolluiken en andere regelbare entiteiten."
-}, Ie = {
-	common: je,
-	editor: Me,
-	errors: Ne,
-	preview: Pe,
-	card: Fe
-}, Le = /* @__PURE__ */ t({
-	card: () => g,
-	common: () => Re,
-	default: () => ze,
-	editor: () => p,
-	errors: () => m,
-	preview: () => h
-}), Re = {
+}, ze = {
+	common: Re,
+	editor: p,
+	errors: m,
+	preview: h,
+	card: g
+}, Be = /* @__PURE__ */ t({
+	card: () => Ve,
+	common: () => _,
+	default: () => He,
+	editor: () => v,
+	errors: () => y,
+	preview: () => b
+}), _ = {
 	version: "Wersja",
 	invalid_configuration: "Nieprawidłowa konfiguracja",
 	no_entity: "Encja niedostępna",
 	off: "Wyłączone"
-}, p = {
+}, v = {
 	sections: {
 		display: "Opcje wyświetlania",
 		styling: "Niestandardowy styl",
@@ -597,28 +672,28 @@ var e = Object.defineProperty, t = (t, n) => {
 		border_width: "Szerokość obramowania",
 		color: "Kolor suwaka"
 	}
-}, m = { unsupported_domain: "Podaj obsługiwaną encję suwaka" }, h = { example_light: "Przykładowe światło" }, g = {
+}, y = { unsupported_domain: "Podaj obsługiwaną encję suwaka" }, b = { example_light: "Przykładowe światło" }, Ve = {
 	name: "Big Slider Card",
 	description: "Duża karta suwaka dla świateł, wentylatorów, rolet i innych sterowalnych encji."
-}, ze = {
-	common: Re,
-	editor: p,
-	errors: m,
-	preview: h,
-	card: g
-}, Be = /* @__PURE__ */ t({
-	card: () => Ve,
-	common: () => _,
-	default: () => He,
-	editor: () => v,
-	errors: () => y,
-	preview: () => b
-}), _ = {
+}, He = {
+	common: _,
+	editor: v,
+	errors: y,
+	preview: b,
+	card: Ve
+}, Ue = /* @__PURE__ */ t({
+	card: () => Je,
+	common: () => We,
+	default: () => Ye,
+	editor: () => Ge,
+	errors: () => Ke,
+	preview: () => qe
+}), We = {
 	version: "Versão",
 	invalid_configuration: "Configuração inválida",
 	no_entity: "Entidade não disponível",
 	off: "Desligado"
-}, v = {
+}, Ge = {
 	sections: {
 		display: "Opções de exibição",
 		styling: "Estilo personalizado",
@@ -672,28 +747,28 @@ var e = Object.defineProperty, t = (t, n) => {
 		border_width: "Largura da borda",
 		color: "Cor do controle deslizante"
 	}
-}, y = { unsupported_domain: "Especifique uma entidade compatível com o controle deslizante" }, b = { example_light: "Luz de exemplo" }, Ve = {
+}, Ke = { unsupported_domain: "Especifique uma entidade compatível com o controle deslizante" }, qe = { example_light: "Luz de exemplo" }, Je = {
 	name: "Big Slider Card",
 	description: "Cartão deslizante grande para luzes, ventiladores, persianas e outras entidades controláveis."
-}, He = {
-	common: _,
-	editor: v,
-	errors: y,
-	preview: b,
-	card: Ve
-}, Ue = /* @__PURE__ */ t({
-	card: () => Je,
-	common: () => We,
-	default: () => Ye,
-	editor: () => Ge,
-	errors: () => Ke,
-	preview: () => qe
-}), We = {
+}, Ye = {
+	common: We,
+	editor: Ge,
+	errors: Ke,
+	preview: qe,
+	card: Je
+}, Xe = /* @__PURE__ */ t({
+	card: () => tt,
+	common: () => Ze,
+	default: () => nt,
+	editor: () => Qe,
+	errors: () => $e,
+	preview: () => et
+}), Ze = {
 	version: "Versiunea",
 	invalid_configuration: "Configurație invalidă",
 	no_entity: "Entitatea nu e disponibilă",
 	off: "Oprit"
-}, Ge = {
+}, Qe = {
 	sections: {
 		display: "Opțiuni de afișare",
 		styling: "Stilizare personalizată",
@@ -747,34 +822,35 @@ var e = Object.defineProperty, t = (t, n) => {
 		border_width: "Lățime chenar",
 		color: "Culoare glisor"
 	}
-}, Ke = { unsupported_domain: "Specifică o entitate suportată de glisor" }, qe = { example_light: "Lumină exemplu" }, Je = {
+}, $e = { unsupported_domain: "Specifică o entitate suportată de glisor" }, et = { example_light: "Lumină exemplu" }, tt = {
 	name: "Big Slider Card",
 	description: "Card cu glisor mare pentru lumini, ventilatoare, jaluzele și alte entități controlabile."
-}, Ye = {
-	common: We,
-	editor: Ge,
-	errors: Ke,
-	preview: qe,
-	card: Je
+}, nt = {
+	common: Ze,
+	editor: Qe,
+	errors: $e,
+	preview: et,
+	card: tt
 }, x = {
 	en: c,
 	de: re,
 	es: le,
-	fr: ge,
-	it: Ce,
-	nl: Ae,
-	pl: Le,
-	pt: Be,
-	ro: Ue
+	eu: ge,
+	fr: Ce,
+	it: Ae,
+	nl: Le,
+	pl: Be,
+	pt: Ue,
+	ro: Xe
 };
-function Xe() {
+function rt() {
 	try {
 		return localStorage.getItem("selectedLanguage") || "en";
 	} catch {
 		return "en";
 	}
 }
-function Ze(e, t) {
+function it(e, t) {
 	try {
 		let n = e.split(".").reduce((e, t) => e?.[t], t);
 		return typeof n == "string" ? n : void 0;
@@ -783,11 +859,11 @@ function Ze(e, t) {
 	}
 }
 function S(e) {
-	let t = Xe().replace(/['"]+/g, "").replace("-", "_"), n = t.split("_")[0];
-	return Ze(e, x[x[t] ? t : x[n] ? n : "en"]) ?? Ze(e, x.en) ?? e;
+	let t = rt().replace(/['"]+/g, "").replace("-", "_"), n = t.split("_")[0];
+	return it(e, x[x[t] ? t : x[n] ? n : "en"]) ?? it(e, x.en) ?? e;
 }
 // node_modules/@lit/reactive-element/css-tag.js
-var C = globalThis, w = C.ShadowRoot && (C.ShadyCSS === void 0 || C.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, T = Symbol(), Qe = /* @__PURE__ */ new WeakMap(), $e = class {
+var C = globalThis, w = C.ShadowRoot && (C.ShadyCSS === void 0 || C.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, T = Symbol(), at = /* @__PURE__ */ new WeakMap(), ot = class {
 	constructor(e, t, n) {
 		if (this._$cssResult$ = !0, n !== T) throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");
 		this.cssText = e, this.t = t;
@@ -796,32 +872,32 @@ var C = globalThis, w = C.ShadowRoot && (C.ShadyCSS === void 0 || C.ShadyCSS.nat
 		let e = this.o, t = this.t;
 		if (w && e === void 0) {
 			let n = t !== void 0 && t.length === 1;
-			n && (e = Qe.get(t)), e === void 0 && ((this.o = e = new CSSStyleSheet()).replaceSync(this.cssText), n && Qe.set(t, e));
+			n && (e = at.get(t)), e === void 0 && ((this.o = e = new CSSStyleSheet()).replaceSync(this.cssText), n && at.set(t, e));
 		}
 		return e;
 	}
 	toString() {
 		return this.cssText;
 	}
-}, et = (e) => new $e(typeof e == "string" ? e : e + "", void 0, T), tt = (e, ...t) => new $e(e.length === 1 ? e[0] : t.reduce((t, n, r) => t + ((e) => {
+}, st = (e) => new ot(typeof e == "string" ? e : e + "", void 0, T), ct = (e, ...t) => new ot(e.length === 1 ? e[0] : t.reduce((t, n, r) => t + ((e) => {
 	if (!0 === e._$cssResult$) return e.cssText;
 	if (typeof e == "number") return e;
 	throw Error("Value passed to 'css' function must be a 'css' function result: " + e + ". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.");
-})(n) + e[r + 1], e[0]), e, T), nt = (e, t) => {
+})(n) + e[r + 1], e[0]), e, T), lt = (e, t) => {
 	if (w) e.adoptedStyleSheets = t.map((e) => e instanceof CSSStyleSheet ? e : e.styleSheet);
 	else for (let n of t) {
 		let t = document.createElement("style"), r = C.litNonce;
 		r !== void 0 && t.setAttribute("nonce", r), t.textContent = n.cssText, e.appendChild(t);
 	}
-}, rt = w ? (e) => e : (e) => e instanceof CSSStyleSheet ? ((e) => {
+}, ut = w ? (e) => e : (e) => e instanceof CSSStyleSheet ? ((e) => {
 	let t = "";
 	for (let n of e.cssRules) t += n.cssText;
-	return et(t);
-})(e) : e, { is: it, defineProperty: at, getOwnPropertyDescriptor: ot, getOwnPropertyNames: st, getOwnPropertySymbols: ct, getPrototypeOf: lt } = Object, E = globalThis, ut = E.trustedTypes, dt = ut ? ut.emptyScript : "", ft = E.reactiveElementPolyfillSupport, D = (e, t) => e, O = {
+	return st(t);
+})(e) : e, { is: dt, defineProperty: ft, getOwnPropertyDescriptor: pt, getOwnPropertyNames: mt, getOwnPropertySymbols: ht, getPrototypeOf: gt } = Object, E = globalThis, _t = E.trustedTypes, vt = _t ? _t.emptyScript : "", yt = E.reactiveElementPolyfillSupport, D = (e, t) => e, O = {
 	toAttribute(e, t) {
 		switch (t) {
 			case Boolean:
-				e = e ? dt : null;
+				e = e ? vt : null;
 				break;
 			case Object:
 			case Array: e = e == null ? e : JSON.stringify(e);
@@ -846,7 +922,7 @@ var C = globalThis, w = C.ShadowRoot && (C.ShadyCSS === void 0 || C.ShadyCSS.nat
 		}
 		return n;
 	}
-}, k = (e, t) => !it(e, t), pt = {
+}, k = (e, t) => !dt(e, t), bt = {
 	attribute: !0,
 	type: String,
 	converter: O,
@@ -862,14 +938,14 @@ var A = class extends HTMLElement {
 	static get observedAttributes() {
 		return this.finalize(), this._$Eh && [...this._$Eh.keys()];
 	}
-	static createProperty(e, t = pt) {
+	static createProperty(e, t = bt) {
 		if (t.state && (t.attribute = !1), this._$Ei(), this.prototype.hasOwnProperty(e) && ((t = Object.create(t)).wrapped = !0), this.elementProperties.set(e, t), !t.noAccessor) {
 			let n = Symbol(), r = this.getPropertyDescriptor(e, n, t);
-			r !== void 0 && at(this.prototype, e, r);
+			r !== void 0 && ft(this.prototype, e, r);
 		}
 	}
 	static getPropertyDescriptor(e, t, n) {
-		let { get: r, set: i } = ot(this.prototype, e) ?? {
+		let { get: r, set: i } = pt(this.prototype, e) ?? {
 			get() {
 				return this[t];
 			},
@@ -888,17 +964,17 @@ var A = class extends HTMLElement {
 		};
 	}
 	static getPropertyOptions(e) {
-		return this.elementProperties.get(e) ?? pt;
+		return this.elementProperties.get(e) ?? bt;
 	}
 	static _$Ei() {
 		if (this.hasOwnProperty(D("elementProperties"))) return;
-		let e = lt(this);
+		let e = gt(this);
 		e.finalize(), e.l !== void 0 && (this.l = [...e.l]), this.elementProperties = new Map(e.elementProperties);
 	}
 	static finalize() {
 		if (this.hasOwnProperty(D("finalized"))) return;
 		if (this.finalized = !0, this._$Ei(), this.hasOwnProperty(D("properties"))) {
-			let e = this.properties, t = [...st(e), ...ct(e)];
+			let e = this.properties, t = [...mt(e), ...ht(e)];
 			for (let n of t) this.createProperty(n, e[n]);
 		}
 		let e = this[Symbol.metadata];
@@ -917,8 +993,8 @@ var A = class extends HTMLElement {
 		let t = [];
 		if (Array.isArray(e)) {
 			let n = new Set(e.flat(1 / 0).reverse());
-			for (let e of n) t.unshift(rt(e));
-		} else e !== void 0 && t.push(rt(e));
+			for (let e of n) t.unshift(ut(e));
+		} else e !== void 0 && t.push(ut(e));
 		return t;
 	}
 	static _$Eu(e, t) {
@@ -944,7 +1020,7 @@ var A = class extends HTMLElement {
 	}
 	createRenderRoot() {
 		let e = this.shadowRoot ?? this.attachShadow(this.constructor.shadowRootOptions);
-		return nt(e, this.constructor.elementStyles), e;
+		return lt(e, this.constructor.elementStyles), e;
 	}
 	connectedCallback() {
 		this.renderRoot ??= this.createRenderRoot(), this.enableUpdating(!0), this._$EO?.forEach((e) => e.hostConnected?.());
@@ -1039,15 +1115,15 @@ var A = class extends HTMLElement {
 	updated(e) {}
 	firstUpdated(e) {}
 };
-A.elementStyles = [], A.shadowRootOptions = { mode: "open" }, A[D("elementProperties")] = /* @__PURE__ */ new Map(), A[D("finalized")] = /* @__PURE__ */ new Map(), ft?.({ ReactiveElement: A }), (E.reactiveElementVersions ??= []).push("2.1.2");
+A.elementStyles = [], A.shadowRootOptions = { mode: "open" }, A[D("elementProperties")] = /* @__PURE__ */ new Map(), A[D("finalized")] = /* @__PURE__ */ new Map(), yt?.({ ReactiveElement: A }), (E.reactiveElementVersions ??= []).push("2.1.2");
 // node_modules/@lit/reactive-element/decorators/property.js
-var mt = {
+var xt = {
 	attribute: !0,
 	type: String,
 	converter: O,
 	reflect: !1,
 	hasChanged: k
-}, ht = (e = mt, t, n) => {
+}, St = (e = xt, t, n) => {
 	let { kind: r, metadata: i } = n, a = globalThis.litPropertyMetadata.get(i);
 	if (a === void 0 && globalThis.litPropertyMetadata.set(i, a = /* @__PURE__ */ new Map()), r === "setter" && ((e = Object.create(e)).wrapped = !0), a.set(n.name, e), r === "accessor") {
 		let { name: r } = n;
@@ -1070,64 +1146,64 @@ var mt = {
 	}
 	throw Error("Unsupported decorator location: " + r);
 };
-function gt(e) {
-	return (t, n) => typeof n == "object" ? ht(e, t, n) : ((e, t, n) => {
+function Ct(e) {
+	return (t, n) => typeof n == "object" ? St(e, t, n) : ((e, t, n) => {
 		let r = t.hasOwnProperty(n);
 		return t.constructor.createProperty(n, e), r ? Object.getOwnPropertyDescriptor(t, n) : void 0;
 	})(e, t, n);
 }
 // node_modules/@lit/reactive-element/decorators/state.js
 function j(e) {
-	return gt({
+	return Ct({
 		...e,
 		state: !0,
 		attribute: !1
 	});
 }
 // node_modules/lit-html/lit-html.js
-var M = globalThis, _t = (e) => e, N = M.trustedTypes, vt = N ? N.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, yt = "$lit$", P = `lit$${Math.random().toFixed(9).slice(2)}$`, bt = "?" + P, xt = `<${bt}>`, F = document, I = () => F.createComment(""), L = (e) => e === null || typeof e != "object" && typeof e != "function", R = Array.isArray, St = (e) => R(e) || typeof e?.[Symbol.iterator] == "function", z = "[ 	\n\f\r]", B = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, Ct = /-->/g, wt = />/g, V = RegExp(`>|${z}(?:([^\\s"'>=/]+)(${z}*=${z}*(?:[^ \t\n\f\r"'\`<>=]|("|')|))|$)`, "g"), Tt = /'/g, Et = /"/g, Dt = /^(?:script|style|textarea|title)$/i, Ot = ((e) => (t, ...n) => ({
+var M = globalThis, wt = (e) => e, N = M.trustedTypes, Tt = N ? N.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, Et = "$lit$", P = `lit$${Math.random().toFixed(9).slice(2)}$`, Dt = "?" + P, Ot = `<${Dt}>`, F = document, I = () => F.createComment(""), L = (e) => e === null || typeof e != "object" && typeof e != "function", R = Array.isArray, kt = (e) => R(e) || typeof e?.[Symbol.iterator] == "function", z = "[ 	\n\f\r]", B = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, At = /-->/g, jt = />/g, V = RegExp(`>|${z}(?:([^\\s"'>=/]+)(${z}*=${z}*(?:[^ \t\n\f\r"'\`<>=]|("|')|))|$)`, "g"), Mt = /'/g, Nt = /"/g, Pt = /^(?:script|style|textarea|title)$/i, Ft = ((e) => (t, ...n) => ({
 	_$litType$: e,
 	strings: t,
 	values: n
-}))(1), H = Symbol.for("lit-noChange"), U = Symbol.for("lit-nothing"), kt = /* @__PURE__ */ new WeakMap(), W = F.createTreeWalker(F, 129);
-function At(e, t) {
+}))(1), H = Symbol.for("lit-noChange"), U = Symbol.for("lit-nothing"), It = /* @__PURE__ */ new WeakMap(), W = F.createTreeWalker(F, 129);
+function Lt(e, t) {
 	if (!R(e) || !e.hasOwnProperty("raw")) throw Error("invalid template strings array");
-	return vt === void 0 ? t : vt.createHTML(t);
+	return Tt === void 0 ? t : Tt.createHTML(t);
 }
-var jt = (e, t) => {
+var Rt = (e, t) => {
 	let n = e.length - 1, r = [], i, a = t === 2 ? "<svg>" : t === 3 ? "<math>" : "", o = B;
 	for (let t = 0; t < n; t++) {
 		let n = e[t], s, c, l = -1, u = 0;
-		for (; u < n.length && (o.lastIndex = u, c = o.exec(n), c !== null);) u = o.lastIndex, o === B ? c[1] === "!--" ? o = Ct : c[1] === void 0 ? c[2] === void 0 ? c[3] !== void 0 && (o = V) : (Dt.test(c[2]) && (i = RegExp("</" + c[2], "g")), o = V) : o = wt : o === V ? c[0] === ">" ? (o = i ?? B, l = -1) : c[1] === void 0 ? l = -2 : (l = o.lastIndex - c[2].length, s = c[1], o = c[3] === void 0 ? V : c[3] === "\"" ? Et : Tt) : o === Et || o === Tt ? o = V : o === Ct || o === wt ? o = B : (o = V, i = void 0);
+		for (; u < n.length && (o.lastIndex = u, c = o.exec(n), c !== null);) u = o.lastIndex, o === B ? c[1] === "!--" ? o = At : c[1] === void 0 ? c[2] === void 0 ? c[3] !== void 0 && (o = V) : (Pt.test(c[2]) && (i = RegExp("</" + c[2], "g")), o = V) : o = jt : o === V ? c[0] === ">" ? (o = i ?? B, l = -1) : c[1] === void 0 ? l = -2 : (l = o.lastIndex - c[2].length, s = c[1], o = c[3] === void 0 ? V : c[3] === "\"" ? Nt : Mt) : o === Nt || o === Mt ? o = V : o === At || o === jt ? o = B : (o = V, i = void 0);
 		let d = o === V && e[t + 1].startsWith("/>") ? " " : "";
-		a += o === B ? n + xt : l >= 0 ? (r.push(s), n.slice(0, l) + yt + n.slice(l) + P + d) : n + P + (l === -2 ? t : d);
+		a += o === B ? n + Ot : l >= 0 ? (r.push(s), n.slice(0, l) + Et + n.slice(l) + P + d) : n + P + (l === -2 ? t : d);
 	}
-	return [At(e, a + (e[n] || "<?>") + (t === 2 ? "</svg>" : t === 3 ? "</math>" : "")), r];
+	return [Lt(e, a + (e[n] || "<?>") + (t === 2 ? "</svg>" : t === 3 ? "</math>" : "")), r];
 }, G = class e {
 	constructor({ strings: t, _$litType$: n }, r) {
 		let i;
 		this.parts = [];
-		let a = 0, o = 0, s = t.length - 1, c = this.parts, [l, u] = jt(t, n);
+		let a = 0, o = 0, s = t.length - 1, c = this.parts, [l, u] = Rt(t, n);
 		if (this.el = e.createElement(l, r), W.currentNode = this.el.content, n === 2 || n === 3) {
 			let e = this.el.content.firstChild;
 			e.replaceWith(...e.childNodes);
 		}
 		for (; (i = W.nextNode()) !== null && c.length < s;) {
 			if (i.nodeType === 1) {
-				if (i.hasAttributes()) for (let e of i.getAttributeNames()) if (e.endsWith(yt)) {
+				if (i.hasAttributes()) for (let e of i.getAttributeNames()) if (e.endsWith(Et)) {
 					let t = u[o++], n = i.getAttribute(e).split(P), r = /([.?@])?(.*)/.exec(t);
 					c.push({
 						type: 1,
 						index: a,
 						name: r[2],
 						strings: n,
-						ctor: r[1] === "." ? Nt : r[1] === "?" ? Pt : r[1] === "@" ? Ft : J
+						ctor: r[1] === "." ? Bt : r[1] === "?" ? Vt : r[1] === "@" ? Ht : J
 					}), i.removeAttribute(e);
 				} else e.startsWith(P) && (c.push({
 					type: 6,
 					index: a
 				}), i.removeAttribute(e));
-				if (Dt.test(i.tagName)) {
+				if (Pt.test(i.tagName)) {
 					let e = i.textContent.split(P), t = e.length - 1;
 					if (t > 0) {
 						i.textContent = N ? N.emptyScript : "";
@@ -1139,7 +1215,7 @@ var jt = (e, t) => {
 					}
 				}
 			} else if (i.nodeType === 8) {
-				if (i.data === bt) c.push({
+				if (i.data === Dt) c.push({
 					type: 2,
 					index: a
 				});
@@ -1164,7 +1240,7 @@ function K(e, t, n = e, r) {
 	let i = r === void 0 ? n._$Cl : n._$Co?.[r], a = L(t) ? void 0 : t._$litDirective$;
 	return i?.constructor !== a && (i?._$AO?.(!1), a === void 0 ? i = void 0 : (i = new a(e), i._$AT(e, n, r)), r === void 0 ? n._$Cl = i : (n._$Co ??= [])[r] = i), i !== void 0 && (t = K(e, i._$AS(e, t.values), i, r)), t;
 }
-var Mt = class {
+var zt = class {
 	constructor(e, t) {
 		this._$AV = [], this._$AN = void 0, this._$AD = e, this._$AM = t;
 	}
@@ -1181,7 +1257,7 @@ var Mt = class {
 		for (; s !== void 0;) {
 			if (a === s.index) {
 				let t;
-				s.type === 2 ? t = new q(i, i.nextSibling, this, e) : s.type === 1 ? t = new s.ctor(i, s.name, s.strings, this, e) : s.type === 6 && (t = new It(i, this, e)), this._$AV.push(t), s = n[++o];
+				s.type === 2 ? t = new q(i, i.nextSibling, this, e) : s.type === 1 ? t = new s.ctor(i, s.name, s.strings, this, e) : s.type === 6 && (t = new Ut(i, this, e)), this._$AV.push(t), s = n[++o];
 			}
 			a !== s?.index && (i = W.nextNode(), a++);
 		}
@@ -1209,7 +1285,7 @@ var Mt = class {
 		return this._$AB;
 	}
 	_$AI(e, t = this) {
-		e = K(this, e, t), L(e) ? e === U || e == null || e === "" ? (this._$AH !== U && this._$AR(), this._$AH = U) : e !== this._$AH && e !== H && this._(e) : e._$litType$ === void 0 ? e.nodeType === void 0 ? St(e) ? this.k(e) : this._(e) : this.T(e) : this.$(e);
+		e = K(this, e, t), L(e) ? e === U || e == null || e === "" ? (this._$AH !== U && this._$AR(), this._$AH = U) : e !== this._$AH && e !== H && this._(e) : e._$litType$ === void 0 ? e.nodeType === void 0 ? kt(e) ? this.k(e) : this._(e) : this.T(e) : this.$(e);
 	}
 	O(e) {
 		return this._$AA.parentNode.insertBefore(e, this._$AB);
@@ -1221,16 +1297,16 @@ var Mt = class {
 		this._$AH !== U && L(this._$AH) ? this._$AA.nextSibling.data = e : this.T(F.createTextNode(e)), this._$AH = e;
 	}
 	$(e) {
-		let { values: t, _$litType$: n } = e, r = typeof n == "number" ? this._$AC(e) : (n.el === void 0 && (n.el = G.createElement(At(n.h, n.h[0]), this.options)), n);
+		let { values: t, _$litType$: n } = e, r = typeof n == "number" ? this._$AC(e) : (n.el === void 0 && (n.el = G.createElement(Lt(n.h, n.h[0]), this.options)), n);
 		if (this._$AH?._$AD === r) this._$AH.p(t);
 		else {
-			let e = new Mt(r, this), n = e.u(this.options);
+			let e = new zt(r, this), n = e.u(this.options);
 			e.p(t), this.T(n), this._$AH = e;
 		}
 	}
 	_$AC(e) {
-		let t = kt.get(e.strings);
-		return t === void 0 && kt.set(e.strings, t = new G(e)), t;
+		let t = It.get(e.strings);
+		return t === void 0 && It.set(e.strings, t = new G(e)), t;
 	}
 	k(t) {
 		R(this._$AH) || (this._$AH = [], this._$AR());
@@ -1240,8 +1316,8 @@ var Mt = class {
 	}
 	_$AR(e = this._$AA.nextSibling, t) {
 		for (this._$AP?.(!1, !0, t); e !== this._$AB;) {
-			let t = _t(e).nextSibling;
-			_t(e).remove(), e = t;
+			let t = wt(e).nextSibling;
+			wt(e).remove(), e = t;
 		}
 	}
 	setConnected(e) {
@@ -1269,21 +1345,21 @@ var Mt = class {
 	j(e) {
 		e === U ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, e ?? "");
 	}
-}, Nt = class extends J {
+}, Bt = class extends J {
 	constructor() {
 		super(...arguments), this.type = 3;
 	}
 	j(e) {
 		this.element[this.name] = e === U ? void 0 : e;
 	}
-}, Pt = class extends J {
+}, Vt = class extends J {
 	constructor() {
 		super(...arguments), this.type = 4;
 	}
 	j(e) {
 		this.element.toggleAttribute(this.name, !!e && e !== U);
 	}
-}, Ft = class extends J {
+}, Ht = class extends J {
 	constructor(e, t, n, r, i) {
 		super(e, t, n, r, i), this.type = 5;
 	}
@@ -1295,7 +1371,7 @@ var Mt = class {
 	handleEvent(e) {
 		typeof this._$AH == "function" ? this._$AH.call(this.options?.host ?? this.element, e) : this._$AH.handleEvent(e);
 	}
-}, It = class {
+}, Ut = class {
 	constructor(e, t, n) {
 		this.element = e, this.type = 6, this._$AN = void 0, this._$AM = t, this.options = n;
 	}
@@ -1307,7 +1383,7 @@ var Mt = class {
 	}
 };
 (0, M.litHtmlPolyfillSupport)?.(G, q), (M.litHtmlVersions ??= []).push("3.3.3");
-var Lt = (e, t, n) => {
+var Wt = (e, t, n) => {
 	let r = n?.renderBefore ?? t, i = r._$litPart$;
 	if (i === void 0) {
 		let e = n?.renderBefore ?? null;
@@ -1324,7 +1400,7 @@ var Lt = (e, t, n) => {
 	}
 	update(e) {
 		let t = this.render();
-		this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(e), this._$Do = Lt(t, this.renderRoot, this.renderOptions);
+		this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(e), this._$Do = Wt(t, this.renderRoot, this.renderOptions);
 	}
 	connectedCallback() {
 		super.connectedCallback(), this._$Do?.setConnected(!0);
@@ -2201,7 +2277,7 @@ var $ = class extends Z {
 	render() {
 		if (this._entity && this._hass && !(this._entity in this._hass.states)) return this._showError(`${S("common.no_entity")}: ${this._entity}`);
 		let e = this._effectiveState, t = this._effectiveStatus, n = this._effectiveName, r = (this._entity || "light.example_light").split(".")[0], i = !!this._config.colorize, a = !!this._config.show_percentage, o = !!this._config.bold_text, s = this._config.vertical === !0, c = this._getRange(), l = this._getSliderLabel(this._getSliderPercentage()), u = this._getAriaValueNow();
-		return Ot`
+		return Ft`
       <ha-card
         id="container"
         class="${s ? "vertical" : ""}"
@@ -2253,12 +2329,12 @@ var $ = class extends Z {
 		return t.setConfig({
 			type: "error",
 			error: e
-		}), Ot`
+		}), Ft`
       ${t}
     `;
 	}
 	static get styles() {
-		return tt`
+		return ct`
       :host {
         --bsc-background: var(--card-background-color);
         --bsc-active-color: var(--state-light-on-color, var(--state-light-active-color, var(--state-active-color)));

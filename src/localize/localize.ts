@@ -1,6 +1,7 @@
 import * as en from './languages/en.json';
 import * as de from './languages/de.json';
 import * as es from './languages/es.json';
+import * as eu from './languages/eu.json';
 import * as fr from './languages/fr.json';
 import * as it from './languages/it.json';
 import * as nl from './languages/nl.json';
@@ -13,6 +14,7 @@ const languages: any = {
   en: en,
   de: de,
   es: es,
+  eu: eu,
   fr: fr,
   it: it,
   nl: nl,
